@@ -1,0 +1,237 @@
+(
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Data Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-bg"></div>
+
+    <nav>
+        <div class="logo">TitanicInsights<span>.ai</span></div>
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#cleaning">Cleaning</a></li>
+            <li><a href="#visuals">Visualizations</a></li>
+            <li><a href="#interactive">Interactive Tools</a></li>
+            <li><a href="#report">Report</a></li>
+        </ul>
+    </nav>
+
+    <header id="overview">
+        <div class="container">
+            <h1>Titanic Data Cleaning & Visualization</h1>
+            <p class="subtitle">A comprehensive analysis of the world's most famous maritime disaster.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>891</h3>
+                    <p>Total Passengers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>38.4%</h3>
+                    <p>Survival Rate</p>
+                </div>
+                <div class="stat-card">
+                    <h3>29.7</h3>
+                    <p>Average Age</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="cleaning" class="section">
+        <div class="container">
+            <h2 class="section-title">Data Cleaning Process</h2>
+            <div class="cleaning-steps">
+                <div class="step">
+                    <div class="step-icon">01</div>
+                    <h4>Missing Values</h4>
+                    <p>Handled Age using median imputation and Embarked using mode. Dropped the 'Cabin' column due to
+                        high null count.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">02</div>
+                    <h4>Duplicates</h4>
+                    <p>Scanned for identical rows to ensure data integrity. No duplicates were found in the dataset.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">03</div>
+                    <h4>Outliers</h4>
+                    <p>Detected extreme values in 'Fare' using the IQR method and capped them to maintain statistical
+                        accuracy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive" class="section">
+        <div class="container">
+            <h2 class="section-title">Exclusive Interactive Tools</h2>
+            <div class="interactive-grid">
+                <!-- Feature 1: Survival Probability Calculator -->
+                <div class="feature-card calculator">
+                    <h3>Survival Chance Calculator</h3>
+                    <p>Calculate your survival probability based on historical data patterns.</p>
+                    <div class="form-group">
+                        <label>Gender:</label>
+                        <select id="calc-gender">
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Passenger Class:</label>
+                        <select id="calc-class">
+                            <option value="1">1st Class (Elite)</option>
+                            <option value="2">2nd Class (Middle)</option>
+                            <option value="3">3rd Class (Economy)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age Range:</label>
+                        <select id="calc-age">
+                            <option value="child">Child (0-12)</option>
+                            <option value="adult">Adult (13-60)</option>
+                            <option value="senior">Senior (60+)</option>
+                        </select>
+                    </div>
+                    <button id="predict-btn" class="btn">Calculate Fate</button>
+                    <div id="prediction-result" class="result-box"></div>
+                </div>
+
+                <!-- Feature 2: Passenger Spotlight -->
+                <div class="feature-card spotlight">
+                    <h3>Titanic Time Capsule</h3>
+                    <p>Meet a random passenger from the 891 records explore their story.</p>
+                    <div id="spotlight-card" class="passenger-card">
+                        <div class="passenger-info">
+                            <h4 id="pass-name">Loading...</h4>
+                            <p id="pass-details">-</p>
+                        </div>
+                        <div id="pass-status" class="status-badge">Unknown</div>
+                    </div>
+                    <button id="shuffle-btn" class="btn btn-secondary">Shuffle Passenger</button>
+                </div>
+            </div>
+
+            <div class="interactive-grid" style="margin-top: 3rem;">
+                <!-- Feature 3: What-If Scenario Simulator -->
+                <div class="feature-card">
+                    <h3>'What-If' Scenario Simulator</h3>
+                    <p>Modify historical conditions to see how they might have affected survival rates.</p>
+                    <div class="form-group">
+                        <label>Select Scenario:</label>
+                        <select id="sim-scenario">
+                            <option value="0">Historical Reality</option>
+                            <option value="25">Lifeboats for Everyone (+25%)</option>
+                            <option value="15">Collision in Daylight (+15%)</option>
+                            <option value="40">Modern Radar & Tech (+40%)</option>
+                        </select>
+                    </div>
+                    <div class="result-display">
+                        <p>Projected Survival Rate:</p>
+                        <h2 id="sim-output">38.4%</h2>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Economic Time Machine -->
+                <div class="feature-card">
+                    <h3>Economic Time Machine</h3>
+                    <p>Convert 1912 ticket prices to modern 2024 USD values.</p>
+                    <div class="form-group">
+                        <label>Ticket Class:</label>
+                        <select id="eco-class">
+                            <option value="87.5">1st Class Average (~$4,500)</option>
+                            <option value="30">2nd Class Average (~$1,500)</option>
+                            <option value="12.5">3rd Class Average (~$600)</option>
+                        </select>
+                    </div>
+                    <div class="result-display">
+                        <p>Value in 2024 USD:</p>
+                        <h2 id="modern-price">$0.00</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visuals" class="section">
+        <div class="container">
+            <h2 class="section-title">Data Visualizations</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="assets/bar_chart.png" alt="Survival by Gender">
+                    <div class="insight">
+                        <h4>Survival by Gender</h4>
+                        <p><strong>Insight:</strong> Females had a significantly higher survival rate than males,
+                            reflecting the "women and children first" policy.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/pie_chart.png" alt="Passenger Class">
+                    <div class="insight">
+                        <h4>Passenger Class Distribution</h4>
+                        <p><strong>Insight:</strong> Over 50% of the passengers were in the 3rd class, which also saw
+                            the lowest survival rates.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/histogram.png" alt="Age Distribution">
+                    <div class="insight">
+                        <h4>Age Distribution</h4>
+                        <p><strong>Insight:</strong> Most passengers were aged between 20 and 40. There was also a
+                            notable number of infants.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/heatmap.png" alt="Correlation">
+                    <div class="insight">
+                        <h4>Feature Correlation</h4>
+                        <p><strong>Insight:</strong> Strong negative correlation between Pclass and Fare, meaning 1st
+                            class tickets were much more expensive.</p>
+                    </div>
+                </div>
+                <div class="gallery-item full-width">
+                    <img src="assets/line_graph.png" alt="Fare vs Age">
+                    <div class="insight">
+                        <h4>Average Fare by Age Group</h4>
+                        <p><strong>Insight:</strong> Wealthier passengers (paying higher fares) tended to be in the
+                            30-50 age bracket.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="report" class="section">
+        <div class="container">
+            <h2 class="section-title">Final Project Report</h2>
+            <div class="report-content">
+                <h3>Project Objective</h3>
+                <p>To demonstrate end-to-end data processing skills including cleaning, preprocessing, and visual
+                    analytics using the Titanic dataset.</p>
+
+                <h3>Tools Used</h3>
+                <p>Python (Pandas, NumPy, Matplotlib, Seaborn), HTML5, CSS3 (Glassmorphism).</p>
+
+                <h3>Expected Outcome</h3>
+                <p>A clean, processed dataset and a collection of insights that help understand the factors influencing
+                    survival on the Titanic.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Titanic Data Project | Created for Engineering Submission</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
